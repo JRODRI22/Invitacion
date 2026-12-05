@@ -1,10 +1,8 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Reveal on scroll: añade la clase `is-visible` cuando el elemento
- * (o cualquiera de sus descendientes con clase `reveal`) entra al
- * viewport (IntersectionObserver). Solo anima transform/opacity.
- * `prefers-reduced-motion` se respeta vía CSS.
+ * Reveal on scroll: añade `is-visible` cuando el elemento entra al viewport.
+ * Solo anima transform/opacity. Respeta prefers-reduced-motion vía CSS.
  */
 export function useReveal<T extends HTMLElement = HTMLDivElement>() {
   const ref = useRef<T | null>(null);

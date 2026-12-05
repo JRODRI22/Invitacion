@@ -1,11 +1,9 @@
 import { invitation } from "../../config/invitation";
 import { useReveal } from "../../hooks/useReveal";
-import { Bow } from "../ui/Bow";
+import { PikachuBadge } from "../ui/PikachuBadge";
+import { Photo } from "../ui/Photo";
 
-/**
- * Consejos de la familia (mezcla A+B): tono cálido con iconos.
- * Va después de la ubicación — el invitado ya piensa en logística.
- */
+/** Consejos de la familia: piscina + silla plegable */
 export function Tips() {
   const ref = useReveal<HTMLElement>();
 
@@ -15,8 +13,13 @@ export function Tips() {
       className="reveal relative mx-auto w-full max-w-xl px-6 py-10 text-center sm:py-12"
       aria-labelledby="tips-title"
     >
-      <div className="mx-auto max-w-md rounded-3xl border border-gold-foil/35 bg-ivory px-6 py-7 shadow-sm sm:px-8">
-        <Bow size={38} className="animate-float-slow mx-auto mb-4" />
+      <div className="mx-auto max-w-md rounded-3xl border-[3px] border-edge bg-pika-50 px-6 py-7 shadow-[0_5px_0_#000] sm:px-8">
+        <div className="tips-photo">
+          <Photo
+            photo={invitation.photos[5]}
+            fallback={<PikachuBadge size={40} className="animate-float-slow mx-auto" />}
+          />
+        </div>
 
         <h3
           id="tips-title"
@@ -26,7 +29,7 @@ export function Tips() {
         </h3>
 
         <div className="mt-5 space-y-4 text-left">
-          <div className="flex items-start gap-3.5 rounded-2xl border border-blush-200 bg-white/85 px-4 py-3.5">
+          <div className="flex items-start gap-3.5 rounded-2xl border-[3px] border-edge bg-card px-4 py-3.5 shadow-[0_3px_0_#000]">
             <span className="text-2xl leading-none" aria-hidden="true">
               🏊‍♀️
             </span>
@@ -35,14 +38,6 @@ export function Tips() {
             </p>
           </div>
 
-          <div className="flex items-start gap-3.5 rounded-2xl border border-blush-200 bg-white/85 px-4 py-3.5">
-            <span className="text-2xl leading-none" aria-hidden="true">
-              🪑
-            </span>
-            <p className="font-body text-sm leading-relaxed text-ink sm:text-base">
-              {invitation.texts.tipsChair}
-            </p>
-          </div>
         </div>
       </div>
     </section>

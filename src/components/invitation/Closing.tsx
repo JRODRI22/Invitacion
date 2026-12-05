@@ -1,49 +1,36 @@
 import { invitation } from "../../config/invitation";
 import { useReveal } from "../../hooks/useReveal";
-import { Bow } from "../ui/Bow";
+import { Photo } from "../ui/Photo";
+import { FloatingHearts } from "../ui/FloatingHearts";
+import { Bolt, PikachuBadge as Mascot } from "../ui/PikachuBadge";
 
-/** Cierre elegante de la invitación */
+/** Cierre: banda de tormenta con Pikachu feliz */
 export function Closing() {
   const ref = useReveal<HTMLElement>();
 
   return (
-    <section
-      ref={ref}
-      className="reveal relative overflow-hidden bg-gradient-to-b from-blush-100 to-blush-200 py-16 text-center sm:py-20"
-    >
-      <Bow
-        size={52}
-        className="animate-float absolute left-[10%] top-[16%] opacity-40"
-      />
-      <Bow
-        size={44}
-        className="animate-float-slow absolute bottom-[14%] right-[10%] opacity-40"
-      />
+    <section ref={ref} className="storm reveal relative py-16 text-center sm:py-20">
+      <FloatingHearts />
+      <Bolt size={58} className="animate-float absolute! left-[8%] top-[10%]" />
+      <Bolt size={46} flip className="animate-float-slow absolute! bottom-[12%] right-[9%]" />
 
       <div className="relative z-10 mx-auto max-w-md px-6">
-        <Bow size={56} className="animate-float-slow mx-auto mb-6" />
+        <div className="closing-portrait">
+          <Photo
+            photo={invitation.photos[6]}
+            fallback={<Mascot size={190} className="animate-float-slow mx-auto" />}
+          />
+        </div>
 
-        <h2 className="font-display text-3xl font-semibold leading-snug text-ink sm:text-4xl">
+        <h2 className="font-display text-3xl font-bold leading-snug text-bolt sm:text-4xl">
           {invitation.texts.closingTitle}
         </h2>
-
-        <p className="mt-4 font-display text-xl italic leading-relaxed text-ink-soft">
+        <p className="mt-4 font-display text-xl leading-relaxed text-ink/90">
           {invitation.texts.closingMessage}
         </p>
 
-        <p className="mt-8 font-script text-5xl text-rose-deep sm:text-6xl">
-          {invitation.childName}
-        </p>
-
-        <p className="mt-2 font-display text-2xl italic text-ink">
-          {invitation.age} añito
-        </p>
-
-        <div className="mt-10 flex items-center justify-center gap-3" aria-hidden="true">
-          <span className="h-px w-14 bg-rose-deep/40" />
-          <span className="text-lg">🎀</span>
-          <span className="h-px w-14 bg-rose-deep/40" />
-        </div>
+        <p className="comic mt-8 text-6xl sm:text-7xl">{invitation.childName}</p>
+        <p className="mt-4 font-display text-2xl font-bold text-ink">{invitation.age} años</p>
       </div>
     </section>
   );

@@ -28,10 +28,6 @@ function computeValues(target: Date, now: Date): CountdownValues {
   };
 }
 
-/**
- * Parsea la hora del evento ("11:00 am", "3:30 pm", "15:00") a "HH:MM" 24h.
- * Si no hay hora configurada, usa medianoche.
- */
 function parseEventTime(time: string): string {
   if (!time) return "00:00";
   const m = time.trim().toLowerCase().match(/^(\d{1,2}):(\d{2})\s*(am|pm)?$/);
@@ -44,13 +40,6 @@ function parseEventTime(time: string): string {
   return `${String(h).padStart(2, "0")}:${min}`;
 }
 
-/**
- * Cuenta regresiva del evento.
- * - Sin fecha configurada  → "pending"
- * - El día del evento      → "today"
- * - Evento pasado          → "past"
- * - Antes del evento       → "counting" + valores
- */
 export function useCountdown(): {
   status: CountdownStatus;
   values: CountdownValues;

@@ -2,12 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
  * Música ambiental vía YouTube IFrame API (reproductor invisible).
- * - Solo inicia tras interacción del usuario (botón "Abrir invitación")
- *   — requisito de las políticas de autoplay de YouTube/navegadores.
- * - Reproduce en loop (reinicia al terminar).
- * - Instancia única; el reproductor vive en un div oculto.
- * - Si la API de YouTube no carga (sin internet), la invitación
- *   sigue funcionando sin música.
+ * Solo inicia tras interacción del usuario (política de autoplay).
+ * Si la API no carga, la invitación sigue funcionando sin música.
  */
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -20,7 +16,6 @@ declare global {
 
 let apiPromise: Promise<void> | null = null;
 
-/** Carga la IFrame API una sola vez */
 function loadYouTubeApi(): Promise<void> {
   if (apiPromise) return apiPromise;
   apiPromise = new Promise((resolve) => {
@@ -40,24 +35,22 @@ function loadYouTubeApi(): Promise<void> {
   return apiPromise;
 }
 
-export function useMusic(enabled: boolean, videoId: string) {
+export function useMusic(enabled: boolean, videoId: string, key = "main") {
   const playerRef = useRef<any>(null);
   const containerIdRef = useRef<string>("");
   const [playing, setPlaying] = useState(false);
   const [available, setAvailable] = useState(true);
   const wantPlayRef = useRef(false);
 
-  // Crear el reproductor una vez al montar
   useEffect(() => {
     if (!enabled) return;
 
-    const containerId = "yt-music-player";
+    const containerId = `yt-music-player-hannah-${key}`;
     containerIdRef.current = containerId;
     if (document.getElementById(containerId)) return;
 
     const container = document.createElement("div");
     container.id = containerId;
-    // Invisible pero con dimensiones (YouTube lo requiere)
     container.style.cssText =
       "position:fixed;width:1px;height:1px;left:-9999px;top:0;pointer-events:none;";
     document.body.appendChild(container);
@@ -72,7 +65,7 @@ export function useMusic(enabled: boolean, videoId: string) {
           controls: 0,
           disablekb: 1,
           loop: 1,
-          playlist: videoId, // requerido para loop
+          playlist: videoId,
           playsinline: 1,
           rel: 0,
           modestbranding: 1,
@@ -80,7 +73,7 @@ export function useMusic(enabled: boolean, videoId: string) {
         events: {
           onReady: () => {
             try {
-              playerRef.current?.setVolume(50); // 50% de volumen
+              playerRef.current?.setVolume(50);
             } catch {
               /* noop */
             }
@@ -89,12 +82,10 @@ export function useMusic(enabled: boolean, videoId: string) {
             }
           },
           onStateChange: (e: any) => {
-            // 0 = ended → reiniciar (loop manual de respaldo)
             if (e.data === 0) {
               playerRef.current?.seekTo(0);
               playerRef.current?.playVideo();
             }
-            // 1 = playing, 2 = paused
             setPlaying(e.data === 1);
           },
           onError: () => setAvailable(false),
@@ -111,7 +102,7 @@ export function useMusic(enabled: boolean, videoId: string) {
       }
       document.getElementById(containerId)?.remove();
     };
-  }, [enabled, videoId]);
+  }, [enabled, videoId, key]);
 
   const start = useCallback(() => {
     if (!enabled) return;
@@ -120,7 +111,7 @@ export function useMusic(enabled: boolean, videoId: string) {
       playerRef.current?.unMute();
       playerRef.current?.playVideo();
     } catch {
-      // Player aún no listo — onReady lo iniciará
+      /* Player aún no listo */
     }
   }, [enabled]);
 

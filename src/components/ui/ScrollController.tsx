@@ -14,7 +14,7 @@ export function ScrollController({ active, onToggle }: ScrollControllerProps) {
       aria-label={label}
       aria-pressed={active}
       title={label}
-      className="fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-full bg-white/90 px-4 py-3 text-sm font-medium text-ink shadow-lg shadow-blush-300/40 backdrop-blur transition-transform hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush-400"
+      className="fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-full border-2 border-edge bg-pika-50 px-4 py-3 text-sm font-medium text-ink shadow-[0_4px_0_#000] backdrop-blur transition-transform hover:scale-105 active:translate-y-0.5 active:shadow-[0_2px_0_#000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pika-300"
     >
       <span aria-hidden="true">{active ? "⏸" : "▶"}</span>
       <span>Auto-scroll</span>

@@ -1,5 +1,5 @@
 import { useReveal } from "../../hooks/useReveal";
-import { Bow } from "../ui/Bow";
+import { Bolt } from "../ui/PikachuBadge";
 
 interface SectionProps {
   id?: string;
@@ -9,10 +9,7 @@ interface SectionProps {
   className?: string;
 }
 
-/**
- * Sección estándar de la invitación: título serif + lazo decorativo
- * + contenido con reveal on scroll.
- */
+/** Sección estándar: badge + título + contenido con reveal on scroll */
 export function Section({
   id,
   title,
@@ -30,7 +27,7 @@ export function Section({
     >
       {title && (
         <header className="mb-8">
-          <Bow size={40} className="mx-auto mb-4 animate-float-slow" />
+          <Bolt size={34} className="mx-auto mb-3 animate-bolt" />
           <h2 className="font-display text-3xl font-semibold tracking-wide text-ink sm:text-4xl">
             {title}
           </h2>

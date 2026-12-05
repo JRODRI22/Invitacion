@@ -1,19 +1,23 @@
-# 🎵 Música de la invitación
+# 🎵 Música de la invitación (opcional)
 
-Coloca aquí el archivo:
+Si prefieres un MP3 local en vez de YouTube:
 
+1. Coloca aquí el archivo: `invitation.mp3`
+2. En `src/config/invitation.ts`:
+
+```ts
+music: {
+  enabled: true,
+  youtubeVideoId: "", // vacío → usaría MP3 local
+  // (también puedes dejar youtubeVideoId configurado como fallback)
+},
 ```
-invitation.mp3
-```
 
-La invitación lo reproduce automáticamente al pulsar
-"Abrir invitación" (tras interacción del usuario, como exigen
-los navegadores móviles).
+La música empieza al pulsar "Abrir invitación" (tras interacción del usuario,
+como exigen los navegadores móviles).
 
 ## Recomendaciones
 
-- Formato MP3, mono o estéreo, 128 kbps es suficiente
-- Duración ideal: 1–3 minutos (hace loop automático)
-- Peso máximo recomendado: ~2 MB (carga rápida en móvil)
-- Si el archivo no existe, la página funciona igual — solo que
-  el botón de música no reproducirá nada
+- MP3, 128 kbps
+- Duración ideal: 1–3 minutos
+- Peso máximo: ~2 MB

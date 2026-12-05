@@ -1,19 +1,18 @@
-import { Bow } from "./Bow";
+import { Bolt, PikachuBadge } from "./PikachuBadge";
 
 interface SectionDividerProps {
   className?: string;
 }
 
-/** Separador elegante con lazo central — usado entre secciones */
+/** Separador: rayo · Pikachu · rayo */
 export function SectionDivider({ className = "" }: SectionDividerProps) {
   return (
-    <div
-      className={`flex items-center justify-center gap-4 py-2 ${className}`}
-      aria-hidden="true"
-    >
-      <span className="h-px w-16 bg-gradient-to-r from-transparent to-blush-300 sm:w-24" />
-      <Bow size={34} className="animate-float-slow" />
-      <span className="h-px w-16 bg-gradient-to-l from-transparent to-blush-300 sm:w-24" />
+    <div className={`flex items-center justify-center gap-3 py-3 ${className}`} aria-hidden="true">
+      <span className="h-[3px] w-12 rounded-full bg-edge sm:w-20" />
+      <Bolt size={30} />
+      <PikachuBadge size={46} className="animate-float-slow" />
+      <Bolt size={30} flip />
+      <span className="h-[3px] w-12 rounded-full bg-edge sm:w-20" />
     </div>
   );
 }

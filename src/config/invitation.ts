@@ -1,6 +1,6 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  CONFIGURACIÓN CENTRAL DE LA INVITACIÓN — Sharon Rodríguez
+ *  CONFIGURACIÓN CENTRAL DE LA INVITACIÓN — Hannah (Pikachu)
  * ─────────────────────────────────────────────────────────────
  *  TODO el contenido editable de la invitación vive aquí.
  *  Los componentes NUNCA contienen datos del evento.
@@ -19,44 +19,43 @@ export interface Photo {
 }
 
 export const invitation = {
-  childName: "Sharon Rodríguez",
-  age: 1,
+  childName: "Hannah",
+  age: 7,
 
   event: {
-    /** Fecha del evento en formato ISO "2026-12-31". "" = por definir */
-    date: "2026-10-04",
-    /** Hora del evento, ej. "3:00 pm". "" = por definir */
-    time: "11:00 am",
+    /** Fecha del evento en formato ISO "2026-12-20". "" = por definir */
+    date: "2026-12-20",
+    /** Hora del evento. "" = por definir */
+    time: "9:00 am",
     /** Nombre del salón o lugar. "" = por definir */
-    locationName: "Piscina San Martín",
+    locationName: "Rancho Los Mandarinos",
     /** Dirección textual. "" = por definir */
-    address: "Los Cebos",
-    /** URL directa de Google Maps del lugar definitivo. "" = por definir */
-    mapsUrl: "https://maps.app.goo.gl/47GTbruLLGEnGryj8",
+    address: "",
+    /** URL directa de Google Maps del lugar. "" = por definir */
+    mapsUrl: "",
     /** URL directa de Waze. "" = se construye desde coordenadas si existen */
     wazeUrl: "",
     /** Coordenadas para construir la URL de Waze. null = por definir */
-    latitude: 10.338288 as number | null,
-    longitude: -84.266563 as number | null,
+    latitude: null as number | null,
+    longitude: null as number | null,
   },
 
   /**
    * Ubicación activa:
    *  - "pending"   → muestra "Ubicación por confirmar"
-   *  - "primary"    → usa primaryLocation (Street View / 360°)
-   *  - "secondary"  → usa secondaryLocation (GPS)
-   * Ambas URLs son el MISMO lugar (una es Street View, otra GPS).
+   *  - "primary"   → usa primaryLocation
+   *  - "secondary" → usa secondaryLocation
    */
-  activeLocation: "secondary" as LocationMode,
+  activeLocation: "pending" as LocationMode,
 
   primaryLocation: {
-    mapsUrl: "https://www.google.com/maps/@10.3382164,-84.2665242,3a,75y,244.88h,87.72t/data=!3m7!1e1!3m5!1sHDuskb--ttiz2z3V1Nt8BA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D2.2778977034187307%26panoid%3DHDuskb--ttiz2z3V1Nt8BA%26yaw%3D244.87866660796564!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MDkwNi4wIKXMDSoASAFQAw%3D%3D",
-    label: "Ver la entrada en 360° (Street View)",
+    mapsUrl: "",
+    label: "Ver ubicación principal",
   },
 
   secondaryLocation: {
-    mapsUrl: "https://maps.app.goo.gl/47GTbruLLGEnGryj8",
-    label: "Ver en Google Maps (ubicación GPS)",
+    mapsUrl: "",
+    label: "Ver ubicación secundaria",
   },
 
   rsvp: {
@@ -65,11 +64,10 @@ export const invitation = {
     whatsappNumber: "50689610814",
     /** Máximo de personas por confirmación */
     maxGuests: 6,
-    /** Fecha límite de confirmación en ISO "2026-12-31".
+    /** Fecha límite de confirmación en ISO "2026-12-16".
      *  Después de esta fecha el formulario se cierra solo. "" = sin límite */
-    rsvpDeadline: "2026-09-27",
+    rsvpDeadline: "2026-12-16",
     /** URL del Web App de Apps Script (termina en /exec).
-     *  Instrucciones: apps-script-rsvp.gs en la raíz del proyecto.
      *  "" = envío directo al Sheet deshabilitado (solo WhatsApp) */
     sheetsEndpoint:
       "https://script.google.com/macros/s/AKfycbxlP5GpWsV-LZbEoC3MGE8aefOhWBXfvxALT0NL6tfQoIKMJl2y-2iRjpu3TMi3KmSf/exec",
@@ -80,65 +78,83 @@ export const invitation = {
     /** Música vía YouTube IFrame API (reproductor invisible).
      *  Solo el ID del video, ej. "tFK2Y_p7MwM".
      *  Suena tras pulsar "Abrir invitación" (política de autoplay). */
-    youtubeVideoId: "tFK2Y_p7MwM",
+    /** Canción 1: portada con la Pokébola. Suena con el primer toque. */
+    heroVideoId: "7R2Wdg_rNQU",
+    /** Canción 2: mientras se lee la invitación (reemplaza a la 1 al abrir). */
+    invitationVideoId: "LznJmn3Dv6M",
   },
 
-  /**
-   * Fotografías de Sharon. Archivos en public/images/.
-   * La galería usa un ritmo editorial: la 1ª foto es la protagonista.
-   * BASE_URL respeta el subpath del deploy (GitHub Pages: /Sharon-Invitacion/).
-   */
-  photos: [
-    { src: `${import.meta.env.BASE_URL}images/sharon-hero.jpg`, alt: "Sharon" },
-    { src: `${import.meta.env.BASE_URL}images/sharon-02.jpg`, alt: "Sharon" },
-    { src: `${import.meta.env.BASE_URL}images/sharon-03.jpg`, alt: "Sharon" },
-    { src: `${import.meta.env.BASE_URL}images/sharon-04.jpg`, alt: "Sharon" },
-    {
-      src: `${import.meta.env.BASE_URL}images/sharon-05.jpg`,
-      alt: "Sharon con su hermanita",
-    },
-  ] as Photo[],
+  /** Fotografías de Hannah. Archivos en public/images/.
+   *  01 → TrainerCard · 02 → AgeHighlight · 03–05 → Gallery (Pokédex) · 06–07 → libres */
+  photos: [1, 2, 3, 4, 5, 6, 7].map((n) => ({
+    src: `${import.meta.env.BASE_URL}images/hannah-0${n}.${n <= 4 ? "jpg" : "jpeg"}`,
+    alt: "Hannah",
+  })) as Photo[],
+
+  trainer: {
+    title: "Tarjeta de entrenadora",
+    type: "Eléctrica",
+    id: "No. 20-12-26",
+    footer: "Entrenadora de corazones · Misión: ¡celebrar!",
+    stats: [
+      { label: "Energía", value: 100, tone: "hp-green" },
+      { label: "Alegría", value: 100, tone: "hp-yellow" },
+      { label: "Travesura", value: 92, tone: "hp-yellow" },
+      { label: "Valentía", value: 96, tone: "hp-pink" },
+      { label: "Ternura", value: 100, tone: "hp-lilac" },
+    ],
+  },
 
   /** Todos los textos de la invitación — editables */
   texts: {
-    heroSubtitle: "Cumple 1 añito",
-    heroButton: "Abrir invitación",
+    heroSubtitle: "¡Un Pikachu salvaje de 7 años ha aparecido!",
+    heroButton: "¡Atrápame!",
 
     envelopeHint: "Una invitación especial para ti",
-    letterIntro: "Con mucho amor queremos invitarte a celebrar",
+    letterIntro: "¡La aventura está por comenzar!",
     scrollHint: "desliza",
 
-    welcomeTitle: "Hace un añito…",
-    welcomeMessage:
-      "Hace un añito llegó a nuestras vidas una pequeña princesa que llená cada día de amor, sonrisas y momentos inolvidables.",
+    ageKicker: "¡Nivel desbloqueado!",
+    ageSuffix: "años de energía",
 
-    galleryTitle: "Nuestros recuerdos",
-    gallerySubtitle: "Cada sonrisa suya es un tesoro que guardamos en el corazón",
+    welcomeTitle: "¡Una chispa que llegó a iluminar nuestras vidas!",
+    welcomeMessage:
+      "¡Un Pikachu salvaje de 7 años ha aparecido! La aventura apenas comienza y necesitamos a los mejores entrenadores para celebrar. ¡No faltes a esta fiesta llena de energía y diversión!",
+
+    soundHint: "🔊 Con música · sube el volumen",
+    galleryCaptions: [
+      "¡Sonrisa eléctrica!",
+      "Impactrueno de alegría",
+      "Modo travesura activado",
+      "Nivel de ternura: máximo",
+    ],
+
+    galleryTitle: "Recuerdos electrizantes",
+    gallerySubtitle: "Cada sonrisa suya es una descarga de alegría en nuestro corazón",
 
     eventTitle: "Un día para celebrar",
     pendingDetails: "Próximamente confirmaremos los detalles.",
 
     countdownTitle: "Cuenta regresiva",
     countdownPending: "Pronto comenzará nuestra cuenta regresiva.",
-    countdownToday: "¡HOY CELEBRAMOS A SHARON!",
+    countdownToday: "¡HOY CELEBRAMOS A HANNAH! ⚡",
     countdownPast: "Gracias por haber sido parte de este día tan especial.",
 
     locationTitle: "¿Dónde será la celebración?",
     locationPending: "La ubicación será confirmada próximamente.",
 
-    tipsTitle: "Un consejito",
+    tipsTitle: "Un consejito de entrenador",
     tipsPool: "El lugar cuenta con piscina, así que ven preparados para mojarse 💦",
-    tipsChair: "Te recomendamos traer tu silla plegable, ya que en el lugar hay poquitos asientos 🤗",
 
     rsvpTitle: "¿Nos acompañas?",
-    rsvpSubtitle: "Confirma antes del domingo 27 de septiembre",
+    rsvpSubtitle: "Confirma antes del miércoles 16 de diciembre",
     rsvpButton: "Confirmar asistencia",
-    rsvpPending: "La confirmación estará disponible muy pronto 🎀",
-    rsvpClosed: "La confirmación ya cerró 🎀 ¡Gracias a todos por el amor mostrado!",
+    rsvpPending: "La confirmación estará disponible muy pronto ⚡",
+    rsvpClosed: "La confirmación ya cerró ⚡ ¡Gracias por todo el cariño!",
 
     closingTitle: "Gracias por acompañarnos a celebrar",
     closingMessage: "Tu presencia hará que este día sea aún más especial.",
-    closingTagline: "Mi primer añito",
+    closingTagline: "Hannah — 7 años",
   },
 };
 

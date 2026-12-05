@@ -1,55 +1,51 @@
 import { invitation } from "../../config/invitation";
 import { useReveal } from "../../hooks/useReveal";
-import { Bow } from "../ui/Bow";
+import { Photo } from "../ui/Photo";
+import { Bolt, PikachuBadge as Mascot } from "../ui/PikachuBadge";
 
-const [firstName, ...restName] = invitation.childName.split(" ");
-const lastName = restName.join(" ");
+/** Polígono de estrella cómic (porcentajes) */
+function starPolygon(points = 18, inner = 0.82): string {
+  return `polygon(${Array.from({ length: points * 2 }, (_, i) => {
+    const r = i % 2 === 0 ? 50 : 50 * inner;
+    const a = (Math.PI * i) / points - Math.PI / 2;
+    return `${(50 + r * Math.cos(a)).toFixed(1)}% ${(50 + r * Math.sin(a)).toFixed(1)}%`;
+  }).join(",")})`;
+}
+const STAR = starPolygon();
 
-/** "Sharon cumple 1" — nombre legible: script para el nombre, serif para el apellido */
+/** "¡Nivel desbloqueado! Hannah cumple 7" — póster cómic con rayos */
 export function AgeHighlight() {
   const ref = useReveal<HTMLElement>();
 
   return (
-    <section
-      ref={ref}
-      className="reveal-scale relative overflow-hidden bg-gradient-to-b from-blush-50 to-blush-100 py-16 text-center sm:py-20"
-    >
-      <Bow
-        size={56}
-        className="animate-float absolute left-[6%] top-[14%] opacity-40"
-      />
-      <Bow
-        size={48}
-        className="animate-float-slow absolute bottom-[10%] right-[8%] opacity-40"
-      />
+    <section ref={ref} className="sunburst bleed reveal-scale my-6 py-14 text-center sm:py-16">
+      <Bolt size={70} className="animate-float absolute! left-[5%] top-[10%]" />
 
-      <p className="font-body text-sm font-bold uppercase tracking-[0.3em] text-ink">
-        Nuestra pequeña princesa
+      <p className="font-display text-sm font-bold uppercase tracking-[0.3em] text-ink">
+        {invitation.texts.ageKicker}
       </p>
 
-      {/* Nombre: script legible + apellido en serif elegante */}
-      <h2 className="mt-4 font-script text-6xl font-semibold leading-tight text-rose-deep sm:text-7xl md:text-8xl">
-        {firstName}
-      </h2>
-      <p className="font-display text-xl font-semibold uppercase tracking-[0.28em] text-ink sm:text-2xl">
-        {lastName}
-      </p>
+      <h2 className="comic mt-3 text-7xl sm:text-8xl">{invitation.childName}</h2>
+      <p className="mt-3 font-display text-2xl font-bold text-ink sm:text-3xl">cumple</p>
 
-      <p className="mt-4 font-display text-2xl italic text-ink sm:text-3xl">
-        cumple
-      </p>
-
-      <div className="relative mx-auto mt-6 flex h-36 w-36 items-center justify-center rounded-full border-2 border-gold-foil bg-white shadow-xl shadow-blush-200/50 ring-4 ring-gold-soft/60 sm:h-44 sm:w-44">
-        {/* Número arábigo — Quicksand evita que el "1" parezca romano */}
-        <span className="text-gold-gradient font-body text-7xl font-bold tabular-nums sm:text-8xl">
-          {invitation.age}
-        </span>
-        <Bow size={36} className="absolute -top-3 left-1/2 -translate-x-1/2" />
+      <div className="burst mt-2">
+        <div className="burst-ink" style={{ clipPath: STAR }} />
+        <div className="burst-fill" style={{ clipPath: STAR }} />
+        <span className="comic text-[9rem] leading-none">{invitation.age}</span>
       </div>
 
-      <p className="mt-6 font-script text-4xl font-semibold text-rose-deep sm:text-5xl">
-        añito
+      <p className="mt-4 font-display text-3xl font-bold text-ink sm:text-4xl">
+        {invitation.texts.ageSuffix}
       </p>
+
+      <div className="age-photo-wrap">
+        <Photo
+          photo={invitation.photos[1]}
+          eager
+          fallback={<Mascot size={130} className="animate-float-slow" />}
+          className="age-photo"
+        />
+      </div>
     </section>
   );
 }

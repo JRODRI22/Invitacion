@@ -1,7 +1,4 @@
-import {
-  invitation,
-  getWazeUrl,
-} from "../../config/invitation";
+import { invitation, getWazeUrl } from "../../config/invitation";
 import { Section } from "./Section";
 
 /** Ubicación del evento según activeLocation: pending/primary/secondary */
@@ -10,17 +7,27 @@ export function Location() {
   const isPending = activeLocation === "pending";
 
   const wazeUrl = getWazeUrl();
-  const hasButtons = !isPending;
+  const mapsUrl = (() => {
+    switch (activeLocation) {
+      case "primary":
+        return invitation.primaryLocation.mapsUrl;
+      case "secondary":
+        return invitation.secondaryLocation.mapsUrl;
+      default:
+        return event.mapsUrl;
+    }
+  })();
+  const hasButtons = !isPending && mapsUrl !== "";
 
   return (
     <Section id="ubicacion" title={invitation.texts.locationTitle}>
       {isPending ? (
-        <div className="mx-auto max-w-md rounded-2xl border border-blush-200 bg-white/80 px-6 py-8 shadow-sm">
+        <div className="mx-auto max-w-md rounded-2xl border-[3px] border-edge bg-card px-6 py-8 shadow-[0_4px_0_#000]">
           <p className="text-3xl" aria-hidden="true">
             📍
           </p>
           <p className="mt-3 font-display text-xl font-medium text-ink">
-            {invitation.texts.locationPending}
+            {event.locationName || invitation.texts.locationPending}
           </p>
           <p className="mt-2 text-sm text-ink-soft">
             {invitation.texts.pendingDetails}
@@ -28,7 +35,7 @@ export function Location() {
         </div>
       ) : (
         <div className="mx-auto max-w-md space-y-4">
-          <div className="rounded-2xl border border-blush-200 bg-white/80 px-6 py-6 text-left shadow-sm">
+          <div className="rounded-2xl border-[3px] border-edge bg-card px-6 py-6 text-left shadow-[0_4px_0_#000]">
             <p className="text-2xl" aria-hidden="true">
               📍
             </p>
@@ -42,26 +49,27 @@ export function Location() {
             )}
           </div>
 
+          {hasButtons && mapsUrl && (
+            <a
+              href={mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-stationery flex items-center justify-center gap-2 rounded-full px-6 py-3.5 transition-transform hover:scale-105 active:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pika-300"
+            >
+              <span aria-hidden="true">🗺️</span> Abrir en Google Maps
+            </a>
+          )}
+
           {hasButtons && wazeUrl && (
             <a
               href={wazeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-stationery flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-body text-sm font-semibold transition-transform hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush-400"
+              className="flex items-center justify-center gap-2 rounded-full border-[3px] border-edge bg-pika-50 px-6 py-3 font-display text-sm font-semibold text-ink shadow-[0_4px_0_#000] transition-transform hover:scale-105 active:translate-y-0.5 active:shadow-[0_2px_0_#000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pika-300"
             >
               <span aria-hidden="true">🚗</span> Abrir en Waze
             </a>
           )}
-
-          {/* Vista 360° de la entrada (Street View) */}
-          <a
-            href={invitation.primaryLocation.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 flex items-center justify-center gap-2 rounded-full border border-gold-foil/40 bg-ivory px-6 py-3 font-body text-sm font-semibold text-ink transition-transform hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush-400"
-          >
-            <span aria-hidden="true">🔭</span> Ver la entrada en 360°
-          </a>
         </div>
       )}
     </Section>

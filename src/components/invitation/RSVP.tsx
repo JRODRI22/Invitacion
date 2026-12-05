@@ -17,8 +17,7 @@ interface FormErrors {
 
 type SubmitStatus = "idle" | "sending" | "sent" | "error";
 
-/** RSVP con validaciones amigables. Envío directo al Google Sheet
- *  (Apps Script) con confirmación en pantalla + respaldo WhatsApp. */
+/** RSVP con validaciones amigables. Envío al Google Sheet + respaldo WhatsApp */
 export function RSVP() {
   const [form, setForm] = useState<FormState>({
     name: "",
@@ -33,7 +32,6 @@ export function RSVP() {
   const whatsappReady = invitation.rsvp.whatsappNumber !== "";
   const sheetsReady = invitation.rsvp.sheetsEndpoint !== "";
 
-  /** Cierre automático tras la fecha límite (inclusive ese día) */
   const rsvpClosed =
     invitation.rsvp.rsvpDeadline !== "" &&
     new Date() > new Date(`${invitation.rsvp.rsvpDeadline}T23:59:59`);
@@ -46,16 +44,16 @@ export function RSVP() {
   const validate = (): boolean => {
     const next: FormErrors = {};
     if (form.name.trim() === "") {
-      next.name = "Por favor indícanos tu nombre 💕";
+      next.name = "Por favor indícanos tu nombre ⚡";
     }
     if (form.attending === "") {
-      next.attending = "¿Nos podrás acompañar? Cuéntanos 💕";
+      next.attending = "¿Nos podrás acompañar? Cuéntanos ⚡";
     }
     if (form.attending === "yes" && form.guests < 1) {
-      next.guests = "Debe acompañarnos al menos una persona 💕";
+      next.guests = "Debe acompañarnos al menos una persona ⚡";
     }
     if (form.attending === "yes" && form.guests > maxGuests) {
-      next.guests = `Máximo ${maxGuests} personas por confirmación 💕`;
+      next.guests = `Máximo ${maxGuests} personas por confirmación ⚡`;
     }
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -63,7 +61,7 @@ export function RSVP() {
 
   const buildMessage = (): string => {
     const lines = [
-      `Hola, confirmo mi asistencia al primer cumpleaños de ${invitation.childName}.`,
+      `Hola, confirmo mi asistencia al cumpleaños #${invitation.age} de ${invitation.childName}.`,
       "",
       `Nombre: ${form.name.trim()}`,
       `Asistencia: ${form.attending === "yes" ? "Sí" : "No"}`,
@@ -81,7 +79,7 @@ export function RSVP() {
     try {
       await fetch(invitation.rsvp.sheetsEndpoint, {
         method: "POST",
-        mode: "no-cors", // Apps Script no envía CORS headers
+        mode: "no-cors",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           nombre: form.name.trim(),
@@ -90,7 +88,6 @@ export function RSVP() {
           mensaje: form.message.trim(),
         }),
       });
-      // Con no-cors la respuesta es opaca; asumimos éxito si no lanza error
       return true;
     } catch {
       return false;
@@ -105,8 +102,7 @@ export function RSVP() {
       setStatus("sending");
       const ok = await sendToSheet();
       setStatus(ok ? "sent" : "error");
-      if (ok) return; // fila guardada en el Sheet — listo
-      // si falla, cae a WhatsApp como respaldo
+      if (ok) return;
     }
 
     if (whatsappReady) {
@@ -129,11 +125,10 @@ export function RSVP() {
           noValidate
           className="mx-auto max-w-md space-y-6 text-left"
         >
-          {/* Nombre */}
           <div>
             <label
               htmlFor="rsvp-name"
-              className="mb-1.5 block font-body text-sm font-semibold text-ink"
+              className="mb-1.5 block font-display text-sm font-semibold text-ink"
             >
               Nombre
             </label>
@@ -146,61 +141,61 @@ export function RSVP() {
               autoComplete="name"
               aria-invalid={errors.name ? true : undefined}
               aria-describedby={errors.name ? "rsvp-name-error" : undefined}
-              className="input-line w-full px-1 py-2.5 font-body text-ink"
+              className="input-line w-full px-1 py-2.5 text-ink"
             />
             {errors.name && (
-              <p id="rsvp-name-error" role="alert" className="mt-1.5 text-sm text-rose-deep">
+              <p id="rsvp-name-error" role="alert" className="mt-1.5 text-sm text-pika-500">
                 {errors.name}
               </p>
             )}
           </div>
 
-          {/* Asistencia */}
           <fieldset>
-            <legend className="mb-1.5 font-body text-sm font-semibold text-ink">
+            <legend className="mb-1.5 block font-display text-sm font-semibold text-ink">
               ¿Podrás acompañarnos?
             </legend>
             <div className="space-y-2">
-              <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-blush-200 bg-white px-4 py-3 transition-colors has-checked:border-blush-400 has-checked:bg-blush-50">
+              <label className="battle-opt">
                 <input
                   type="radio"
                   name="rsvp-attending"
                   value="yes"
                   checked={form.attending === "yes"}
                   onChange={() => set("attending", "yes")}
-                  className="h-4 w-4 accent-rose-deep"
+                  className="sr-only"
                 />
-                <span className="font-body text-sm text-ink">
+                <span className="battle-cursor" aria-hidden="true">▶</span>
+                <span className="font-display text-base font-semibold text-ink">
                   Sí, ahí estaremos
                 </span>
               </label>
-              <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-blush-200 bg-white px-4 py-3 transition-colors has-checked:border-blush-400 has-checked:bg-blush-50">
+              <label className="battle-opt">
                 <input
                   type="radio"
                   name="rsvp-attending"
                   value="no"
                   checked={form.attending === "no"}
                   onChange={() => set("attending", "no")}
-                  className="h-4 w-4 accent-rose-deep"
+                  className="sr-only"
                 />
-                <span className="font-body text-sm text-ink">
+                <span className="battle-cursor" aria-hidden="true">▶</span>
+                <span className="font-display text-base font-semibold text-ink">
                   No podremos asistir
                 </span>
               </label>
             </div>
             {errors.attending && (
-              <p role="alert" className="mt-1.5 text-sm text-rose-deep">
+              <p role="alert" className="mt-1.5 text-sm text-pika-500">
                 {errors.attending}
               </p>
             )}
           </fieldset>
 
-          {/* Cantidad de personas */}
           {form.attending === "yes" && (
             <div>
               <span
                 id="rsvp-guests-label"
-                className="mb-1.5 block font-body text-sm font-semibold text-ink"
+                className="mb-1.5 block font-display text-sm font-semibold text-ink"
               >
                 Número de personas
               </span>
@@ -213,7 +208,7 @@ export function RSVP() {
                   type="button"
                   onClick={() => set("guests", Math.max(1, form.guests - 1))}
                   aria-label="Quitar una persona"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-blush-300 bg-white font-display text-2xl text-rose-deep transition-transform hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush-400"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-edge bg-card font-display text-2xl text-pika-500 shadow-[0_3px_0_#000] transition-transform hover:scale-105 active:translate-y-0.5 active:shadow-[0_1px_0_#000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pika-300"
                 >
                   −
                 </button>
@@ -229,47 +224,63 @@ export function RSVP() {
                     set("guests", Math.min(maxGuests, form.guests + 1))
                   }
                   aria-label="Agregar una persona"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-blush-300 bg-white font-display text-2xl text-rose-deep transition-transform hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush-400"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-edge bg-card font-display text-2xl text-pika-500 shadow-[0_3px_0_#000] transition-transform hover:scale-105 active:translate-y-0.5 active:shadow-[0_1px_0_#000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pika-300"
                 >
                   +
                 </button>
               </div>
               {errors.guests && (
-                <p role="alert" className="mt-1.5 text-center text-sm text-rose-deep">
+                <p role="alert" className="mt-1.5 text-center text-sm text-pika-500">
                   {errors.guests}
                 </p>
               )}
             </div>
           )}
 
+          <div>
+            <label
+              htmlFor="rsvp-message"
+              className="mb-1.5 block font-display text-sm font-semibold text-ink"
+            >
+              Mensaje para Hannah (opcional)
+            </label>
+            <textarea
+              id="rsvp-message"
+              rows={3}
+              value={form.message}
+              onChange={(e) => set("message", e.target.value)}
+              placeholder="¡Feliz cumpleaños! ⚡"
+              className="input-line w-full resize-none px-1 py-2.5 text-ink"
+            />
+          </div>
+
           <button
             type="submit"
             disabled={status === "sending" || status === "sent"}
-            className="btn-stationery w-full rounded-full px-6 py-4 font-body text-base font-semibold tracking-wide transition-transform hover:scale-[1.02] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush-400 disabled:cursor-not-allowed disabled:opacity-60"
+            className="btn-stationery w-full rounded-full px-6 py-4 text-base transition-transform hover:scale-[1.02] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pika-300 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {status === "sending"
               ? "Enviando…"
               : status === "sent"
-                ? "¡Gracias! 🎀"
+                ? "¡Gracias! ⚡"
                 : invitation.texts.rsvpButton}
           </button>
 
-          {/* Feedback de envío */}
           {status === "sent" && (
             <p
               role="status"
-              className="rounded-2xl border border-gold-foil/40 bg-ivory px-5 py-4 text-center font-body text-sm text-ink"
+              className="rounded-2xl border-[3px] border-edge bg-pika-50 px-5 py-4 text-center font-body text-sm text-ink shadow-[0_3px_0_#000]"
             >
-              ¡Tu confirmación fue recibida con amor! Te esperamos 💕
+              ¡Tu confirmación fue recibida! Te esperamos ⚡
             </p>
           )}
           {status === "error" && (
             <p
               role="alert"
-              className="rounded-2xl border border-blush-300 bg-blush-50 px-5 py-4 text-center font-body text-sm text-ink"
+              className="rounded-2xl border-[3px] border-edge bg-pika-100 px-5 py-4 text-center font-body text-sm text-ink shadow-[0_3px_0_#000]"
             >
               No pudimos guardar tu confirmación, pero abriremos WhatsApp
-              para que nos la envíes 💕
+              para que nos la envíes ⚡
             </p>
           )}
         </form>
