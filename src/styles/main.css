@@ -481,10 +481,35 @@ body { background: radial-gradient(ellipse at 50% -10%, #9b2f98 0%, transparent 
 }
 @media (prefers-reduced-motion: reduce) { .hearts { display: none; } }
 
-.gif-sticker { margin: 0; width: 100%; }
-.gif-sticker img {
-  display: block; width: 100%; height: auto; border-radius: 22px;
-  border: 4px solid #ff9ccf; background: #571a63;
-  box-shadow: 0 6px 0 #1a0624, 0 0 30px rgba(255, 126, 182, 0.4);
+/* GIF sticker: centrado, sin cuadro blanco, marco consistente con el tema */
+.gif-sticker {
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
-.gif-sticker figcaption { margin-top: 0.4rem; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-mute); text-align: center; }
+
+.gif-sticker img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+  /* El GIF de GIPHY trae fondo blanco opaco. blend mode multiply hace
+     que el blanco se vuelva transparente y deje ver el morado detrás. */
+  mix-blend-mode: multiply;
+  /* Marco y glow coherentes con el resto del proyecto (papel + neón rosa) */
+  border: 4px solid #ff9ccf;
+  background: transparent;
+  box-shadow:
+    0 6px 0 #1a0624,
+    0 0 30px rgba(255, 126, 182, 0.35);
+}
+
+/* Fallback: en navegadores sin mix-blend-mode, al menos mantenemos
+   un fondo oscuro detrás para que el GIF no rompa el diseño */
+@supports not (mix-blend-mode: multiply) {
+  .gif-sticker img {
+    background: #2a0c3a;
+  }
+}
