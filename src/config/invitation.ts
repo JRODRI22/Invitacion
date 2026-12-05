@@ -91,11 +91,11 @@ export const invitation = {
     alt: "Hannah",
   })) as Photo[],
 
-  /** Animaciones de GIPHY (solo el ID del enlace). Vacío "" = no se muestra. */
+  /** Stickers animados: archivos GIF en public/images/gifs/. Vacío "" = no se muestra. */
   gifs: {
-    welcome: "M1cRRj90qVVkqV7kwf",
-    run: "oRdVJTcvtQuzgLrmQY",
-    closing: "Cl4mSaLfJC9TzCeHTT",
+    welcome: "pikachu-welcome.gif",
+    run: "pikachu-run.gif",
+    closing: "pikachu-closing.gif",
   },
 
   trainer: {
