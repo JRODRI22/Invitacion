@@ -480,3 +480,11 @@ body { background: radial-gradient(ellipse at 50% -10%, #9b2f98 0%, transparent 
   100% { transform: translateY(-105vh) scale(1.1) rotate(12deg); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .hearts { display: none; } }
+
+.gif-sticker { margin: 0; width: 100%; }
+.gif-sticker img {
+  display: block; width: 100%; height: auto; border-radius: 22px;
+  border: 4px solid #ff9ccf; background: #571a63;
+  box-shadow: 0 6px 0 #1a0624, 0 0 30px rgba(255, 126, 182, 0.4);
+}
+.gif-sticker figcaption { margin-top: 0.4rem; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-mute); text-align: center; }

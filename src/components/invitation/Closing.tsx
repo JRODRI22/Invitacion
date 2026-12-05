@@ -2,6 +2,7 @@ import { invitation } from "../../config/invitation";
 import { useReveal } from "../../hooks/useReveal";
 import { Photo } from "../ui/Photo";
 import { FloatingHearts } from "../ui/FloatingHearts";
+import { GifSticker } from "../ui/GifSticker";
 import { Bolt, PikachuBadge as Mascot } from "../ui/PikachuBadge";
 
 /** Cierre: banda de tormenta con Pikachu feliz */
@@ -28,6 +29,8 @@ export function Closing() {
         <p className="mt-4 font-display text-xl leading-relaxed text-ink/90">
           {invitation.texts.closingMessage}
         </p>
+
+        <GifSticker id={invitation.gifs.closing} className="mx-auto mt-8" />
 
         <p className="comic mt-8 text-6xl sm:text-7xl">{invitation.childName}</p>
         <p className="mt-4 font-display text-2xl font-bold text-ink">{invitation.age} años</p>

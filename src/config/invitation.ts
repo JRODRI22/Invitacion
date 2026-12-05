@@ -91,6 +91,13 @@ export const invitation = {
     alt: "Hannah",
   })) as Photo[],
 
+  /** Animaciones de GIPHY (solo el ID del enlace). Vacío "" = no se muestra. */
+  gifs: {
+    welcome: "M1cRRj90qVVkqV7kwf",
+    run: "oRdVJTcvtQuzgLrmQY",
+    closing: "Cl4mSaLfJC9TzCeHTT",
+  },
+
   trainer: {
     title: "Tarjeta de entrenadora",
     type: "Eléctrica",

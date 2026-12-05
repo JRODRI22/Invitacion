@@ -15,6 +15,7 @@ import { Tips } from "./components/invitation/Tips";
 import { RSVP } from "./components/invitation/RSVP";
 import { Closing } from "./components/invitation/Closing";
 
+import { GifSticker } from "./components/ui/GifSticker";
 import { SectionDivider } from "./components/ui/SectionDivider";
 import { MusicButton } from "./components/ui/MusicButton";
 import { Lightning } from "./components/ui/Lightning";
@@ -125,6 +126,7 @@ export default function App() {
           <Location />
           <Tips />
           <SectionDivider />
+          <GifSticker id={invitation.gifs.run} size={260} className="mx-auto mb-8" />
           <RSVP />
         </div>
 
