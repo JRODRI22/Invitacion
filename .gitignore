@@ -1,17 +1,13 @@
-# Dependencias
-node_modules/
-
-# Build
-dist/
-
-# Caché
-.vite/
-
-# Sistema
-.DS_Store
-Thumbs.db
-
-# IDE
-.vscode/
+node_modules
+dist
+dist-ssr
 *.local
-qa-*.png
+.vite
+.DS_Store
+.env
+.env.local
+.env.*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
