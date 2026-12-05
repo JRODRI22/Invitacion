@@ -30,32 +30,32 @@ export const invitation = {
     /** Nombre del salón o lugar. "" = por definir */
     locationName: "Rancho Los Mandarinos",
     /** Dirección textual. "" = por definir */
-    address: "",
+    address: "San Carlos, Alajuela, Costa Rica",
     /** URL directa de Google Maps del lugar. "" = por definir */
-    mapsUrl: "",
+    mapsUrl: "https://www.google.com/maps?q=10.3436537,-84.2916935&z=17&hl=es",
     /** URL directa de Waze. "" = se construye desde coordenadas si existen */
     wazeUrl: "",
     /** Coordenadas para construir la URL de Waze. null = por definir */
-    latitude: null as number | null,
-    longitude: null as number | null,
+    latitude: 10.3436537 as number | null,
+    longitude: -84.2916935 as number | null,
   },
 
   /**
    * Ubicación activa:
    *  - "pending"   → muestra "Ubicación por confirmar"
-   *  - "primary"   → usa primaryLocation
-   *  - "secondary" → usa secondaryLocation
+   *  - "primary"   → usa primaryLocation (Google Maps directo)
+   *  - "secondary" → usa secondaryLocation (GPS)
    */
-  activeLocation: "pending" as LocationMode,
+  activeLocation: "primary" as LocationMode,
 
   primaryLocation: {
-    mapsUrl: "",
-    label: "Ver ubicación principal",
+    mapsUrl: "https://www.google.com/maps?q=10.3436537,-84.2916935&z=17&hl=es",
+    label: "Ver en Google Maps",
   },
 
   secondaryLocation: {
-    mapsUrl: "",
-    label: "Ver ubicación secundaria",
+    mapsUrl: "https://maps.google.com/?q=10.3436537,-84.2916935",
+    label: "Ver ubicación GPS",
   },
 
   rsvp: {
